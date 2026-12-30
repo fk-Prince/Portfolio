@@ -1,0 +1,131 @@
+export const person = {
+  name: 'Prince Sestoso',
+  fullName: 'Prince I. Sestoso',
+  city: 'Davao City',
+  email: 'prince.sestoso@gmail.com',
+  formKey: import.meta.env.VITE_WEB3FORMS_KEY ?? '',
+}
+
+export const links = [
+  { label: 'GitHub', icon: 'github', url: 'https://github.com/fk-Prince' },
+  { label: 'Facebook', icon: 'facebook', url: 'https://www.facebook.com/prince.sestoso.71/' },
+  { label: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/in/prince-sestoso-4a67b3451/' },
+]
+
+export const skillsUpdated = '2026-12-30'
+
+export const skills = [
+  {
+    group: 'Languages',
+    items: [
+      { name: 'PHP', icon: 'php', since: '2025-12' },
+      { name: 'JavaScript', icon: 'javascript', since: '2025-12' },
+      { name: 'TypeScript', icon: 'typescript', since: '2025-12' },
+      { name: 'Java', icon: 'java', since: '2024-06' },
+      { name: 'C#', icon: 'csharp', since: '2024-06' },
+      { name: 'SQL', icon: 'database', since: '2024-06' },
+    ],
+  },
+  {
+    group: 'Frameworks',
+    items: [
+      { name: 'Laravel', icon: 'laravel', since: '2025-12' },
+      { name: 'Vue', icon: 'vue', since: '2025-12' },
+      { name: 'Nuxt', icon: 'nuxt', since: '2025-12' },
+      { name: 'NextJS', icon: 'next', since: '2025-12' },
+      { name: 'NestJS', icon: 'nest', since: '2025-12' },
+    ],
+  },
+  {
+    group: 'Tools',
+    items: [
+      { name: 'Git', icon: 'git', since: '2026-08' },
+      { name: 'GitHub', icon: 'github', since: '2026-08' },
+      { name: 'Docker', icon: 'docker', since: '2026-08' },
+      { name: 'Figma', icon: 'figma', since: '2024-06' },
+    ],
+  },
+]
+
+export const intro = {
+  hello: 'I’m Prince Sestoso,',
+  title: 'a\u00a0full stack developer',
+  label: 'One developer. Every layer.',
+  lead: 'I build complete web systems, from the screen people click to the database behind it.',
+  more: 'I have led a team of four as tech lead, and I also build whole projects on my own.',
+}
+
+export const projects = [
+  {
+    id: 'amuma',
+    name: 'AMUMA',
+    text: 'Runs an elderly-care agency from the first booking to the paid invoice.',
+    role: 'Tech lead and full-stack developer, team of four, 2026',
+    stack: 'Laravel, Nuxt, MySQL, Xendit',
+    repo: 'https://github.com/fk-Prince/AMUMA',
+    screens: [
+      { name: 'Home', image: 'amuma-home', alt: 'AMUMA home page with a preview of the agency dashboard', text: 'Agencies handle bookings, patients, schedules and billing in one place, and families use it to find care.' },
+    ],
+  },
+  {
+    id: 'elms',
+    name: 'ENJ ELMS & Portal',
+    text: 'A learning system and student portal in one, for senior high, college and TESDA courses.',
+    role: 'Full-stack developer, 2026',
+    stack: 'Laravel, Nuxt, PostgreSQL, Microsoft sign-in',
+    note: 'This is just a demo. It is not actually connected to ENJ.',
+    repo: 'https://github.com/fk-Prince/ENJ-ELMS-PORTAL',
+    screens: [{ name: 'Home', image: 'elms-home', alt: 'ENJ ELMS and portal student home page with courses, a calendar and a to-do list', text: 'It finds a time, a teacher and a room for each class, checks prerequisites at enrollment, and hands in a quiz when time runs out.' }],
+  },
+  {
+    id: 'fanvoy',
+    name: 'Fanvoy',
+    text: 'A phone app for people with a concert ticket and nobody to go with.',
+    role: 'In progress',
+    stack: 'Expo, React Native, TypeScript, Laravel',
+    note: 'Shared hotel and cost splitting are not built yet.',
+    repo: 'https://github.com/fk-Prince/Fanvoy',
+    screens: [{ name: 'Logo', image: 'fanvoy-logo', logo: true, alt: 'Fanvoy logo', text: 'It suggests small groups going to the same show and explains why each one fits. Sign-up, matching, chat and trip plans are written.' }],
+  },
+  {
+    id: 'maze-runner',
+    name: 'Maze Runner',
+    text: 'Explore a dark maze, beat three guardians, then face the boss.',
+    role: 'Game developer',
+    stack: 'Plain Java, no game engine',
+    note: 'Character design by a collaborator.',
+    repo: 'https://github.com/fk-Prince/MazeRunner',
+    clip: { image: 'maze-runner-play', alt: 'Maze Runner being played: the hero moves through a dark maze in a circle of light' },
+    screens: [{ name: 'Boss', image: 'maze-runner', alt: 'Maze Runner boss fight inside a circle of light in a stone maze', text: 'Enemies hunt the player with a breadth-first search. The line on this page finds its way with the same method.' }],
+  },
+  {
+    id: 'blackjack',
+    name: 'Blackjack',
+    text: 'One to six players at a table against a dealer.',
+    role: 'First project',
+    stack: 'Java',
+    note: '',
+    repo: 'https://github.com/fk-Prince/BlackJack',
+    screens: [{ name: 'Table', image: 'blackjack', single: true, alt: 'Blackjack table with a dealer and players in their seats', text: 'Players sit down, swap seats by dragging, then hit or stand while the dealer waits with a hidden card.' }],
+  },
+  {
+    id: 'desktop',
+    name: 'Desktop systems',
+    text: 'Three earlier programs for running a small business.',
+    role: 'Full-stack developer',
+    stack: 'C# and Java',
+    note: '',
+    repo: '',
+    systems: [
+      { name: 'Clinic', text: 'Appointments, patients and staff attendance by RFID card. C#' },
+      { name: 'Restaurant', text: 'Orders and operations tied to stock levels. C#' },
+      { name: 'Point of sale', text: 'Checkout, sales and inventory for a shop. Java' },
+    ],
+  },
+]
+
+export const education = [
+  { name: 'CodeFest champion', icon: 'trophy', text: 'First place in the STI College Davao programming competition', when: '2024' },
+  { name: 'BS Information Technology', icon: 'graduation-cap', text: 'STI College Davao', when: '2023 to present' },
+  { name: 'Accountancy, Business and Management', icon: 'book-open', text: 'Davao City National High School', when: '2021 to 2023' },
+]
