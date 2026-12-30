@@ -125,7 +125,7 @@ export const projects = [
 ]
 
 export const education = [
-  { name: 'CodeFest champion', icon: 'trophy', text: 'First place in the STI College Davao programming competition', when: '2024' },
-  { name: 'BS Information Technology', icon: 'graduation-cap', text: 'STI College Davao', when: '2023 to present' },
-  { name: 'Accountancy, Business and Management', icon: 'book-open', text: 'Davao City National High School', when: '2021 to 2023' },
+  { name: 'CodeFest champion', icon: 'trophy', text: 'First place in a programming competition', when: '2024' },
+  { name: 'BS Information Technology', text: 'STI College Davao', when: '2023 to 2027' },
+  { name: 'Accountancy, Business and Management', text: 'Davao City National High School', when: '2021 to 2023' },
 ]

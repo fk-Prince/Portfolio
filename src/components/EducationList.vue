@@ -1,59 +1,116 @@
 <script setup>
 import { education } from '../data/site'
 import AppIcon from './AppIcon.vue'
+
+const steps = [...education].reverse()
 </script>
 
 <template>
   <section id="education" class="wrap education" aria-labelledby="education-title">
-    <h2 id="education-title">Education and awards</h2>
-    <ul>
-      <li v-for="item in education" :key="item.name">
-        <AppIcon :name="item.icon" />
+    <h2 id="education-title">How I got here</h2>
+    <ol>
+      <li v-for="item in steps" :key="item.name" :class="{ award: item.icon }">
+        <AppIcon v-if="item.icon" :name="item.icon" />
+        <p class="quiet">{{ item.when }}</p>
         <h3>{{ item.name }}</h3>
         <p class="quiet">{{ item.text }}</p>
-        <p class="quiet">{{ item.when }}</p>
       </li>
-    </ul>
+    </ol>
   </section>
 </template>
 
 <style scoped>
 .education {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 32px clamp(28px, 4vw, 64px);
+  --step: 80px;
+  --line: 3px;
   margin-top: var(--gap);
 }
 
-ul {
+ol {
   display: grid;
-  gap: 32px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 li {
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
-  gap: 4px 16px;
+  position: relative;
+  align-self: start;
+  padding: 20px 40px 0 24px;
+  border-top: var(--line) solid var(--accent);
 }
 
-li > * {
-  grid-column: 2;
+li:nth-child(1) {
+  margin-top: calc(var(--step) * 2);
+  padding-left: 0;
 }
 
-li .icon {
-  grid-column: 1;
-  grid-row: 1;
-  width: 28px;
-  height: 28px;
+li:nth-child(2) {
+  margin-top: var(--step);
+}
+
+li:nth-child(n + 2)::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--line) * -1);
+  left: 0;
+  width: var(--line);
+  height: calc(var(--step) + var(--line));
+  background: var(--accent);
+}
+
+.award .icon {
+  position: absolute;
+  top: -21px;
+  right: 0;
+  box-sizing: content-box;
+  width: 36px;
+  height: 36px;
+  padding-left: 12px;
+  background: var(--ground);
+  color: var(--accent);
 }
 
 h3 {
+  margin: 6px 0;
   font-size: 1.6rem;
+  text-wrap: balance;
+}
+
+.award h3 {
+  font-size: 2.1rem;
 }
 
 @media (max-width: 860px) {
-  .education {
+  ol {
     grid-template-columns: minmax(0, 1fr);
+    margin-top: 36px;
+  }
+
+  li:nth-child(n) {
+    margin-top: 0;
+    padding: 0 0 36px 22px;
+    border-top: 0;
+    border-left: var(--line) solid var(--accent);
+  }
+
+  li:nth-child(n + 2)::before {
+    display: none;
+  }
+
+  li:last-child {
+    padding-bottom: 0;
+  }
+
+  .award .icon {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: -16px;
+    width: 28px;
+    height: 28px;
+    padding: 10px 0 0;
   }
 }
 </style>
