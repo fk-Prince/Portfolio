@@ -51,8 +51,8 @@ export const intro = {
   hello: 'I’m Prince Sestoso,',
   title: 'a\u00a0full stack developer',
   label: 'One developer. Every layer.',
-  lead: 'I build complete web systems, from the screen people click to the database behind it.',
-  more: 'I have led a team of four as tech lead, and I also build whole projects on my own.',
+  lead: 'I build web systems and desktop applications, from the screen people click to the database behind it.',
+  more: 'You talk to one person, from the first idea to the finished system.',
 }
 
 export const projects = [
