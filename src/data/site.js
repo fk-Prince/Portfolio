@@ -33,7 +33,6 @@ export const skills = [
       { name: 'Vue', icon: 'vue', since: '2025-12' },
       { name: 'Nuxt', icon: 'nuxt', since: '2025-12' },
       { name: 'NextJS', icon: 'next', since: '2025-12' },
-      { name: 'NestJS', icon: 'nest', since: '2025-12' },
     ],
   },
   {
@@ -81,7 +80,7 @@ export const projects = [
     id: 'fanvoy',
     name: 'Fanvoy',
     text: 'A phone app for people with a concert ticket and nobody to go with.',
-    role: 'In progress',
+    role: 'Mobile developer, 2026 to 2027',
     stack: 'Expo, React Native, TypeScript, Laravel',
     note: 'Shared hotel and cost splitting are not built yet.',
     repo: 'https://github.com/fk-Prince/Fanvoy',
