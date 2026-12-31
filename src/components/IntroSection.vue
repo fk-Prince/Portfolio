@@ -1,5 +1,5 @@
 <script setup>
-import { intro, person, resumeUrl } from '../data/site'
+import { intro, person, cvUrl } from '../data/site'
 import { imageUrl } from '../lib/image'
 import AppIcon from './AppIcon.vue'
 import FloodReveal from './FloodReveal.vue'
@@ -19,7 +19,7 @@ import SocialLinks from './SocialLinks.vue'
       <p>{{ intro.more }}</p>
       <div class="next">
         <a class="action" href="#contact"><AppIcon name="mail" />Tell me what you need</a>
-        <a class="resume" :href="resumeUrl" download><AppIcon name="download" />Download resume</a>
+        <a class="cv" :href="cvUrl" download><AppIcon name="download" />Download CV</a>
       </div>
     </div>
     <SocialLinks class="follow" />
@@ -83,7 +83,7 @@ h2 {
   margin-top: 10px;
 }
 
-.resume {
+.cv {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
@@ -97,7 +97,7 @@ h2 {
   transition: border-color 150ms;
 }
 
-.resume:hover {
+.cv:hover {
   border-color: var(--accent);
 }
 

@@ -6,7 +6,7 @@ export const person = {
   formKey: import.meta.env.VITE_WEB3FORMS_KEY ?? '',
 }
 
-export const resumeUrl = `${import.meta.env.BASE_URL}Prince-Sestoso-Resume.pdf`
+export const cvUrl = `${import.meta.env.BASE_URL}Prince-Sestoso-CV.pdf`
 
 export const links = [
   { label: 'GitHub', icon: 'github', url: 'https://github.com/fk-Prince' },

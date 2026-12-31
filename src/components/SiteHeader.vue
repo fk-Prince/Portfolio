@@ -1,6 +1,6 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
-import { person, resumeUrl } from '../data/site'
+import { person, cvUrl } from '../data/site'
 import AppIcon from './AppIcon.vue'
 
 const items = [
@@ -56,7 +56,7 @@ onBeforeUnmount(() => {
           :href="`#${item.id}`"
           :aria-current="current === item.id ? 'true' : undefined"
         >{{ item.label }}</a>
-        <a class="resume" :href="resumeUrl" download aria-label="Download resume">Resume<AppIcon name="download" /></a>
+        <a class="cv" :href="cvUrl" download aria-label="Download CV">CV<AppIcon name="download" /></a>
         <span class="mark" aria-hidden="true" :style="{ transform: `translateX(${mark.x}px) scaleX(${mark.width / 100})` }" />
       </nav>
     </div>
@@ -103,7 +103,7 @@ nav {
   gap: clamp(14px, 2.6vw, 36px);
 }
 
-.resume {
+.cv {
   gap: 0.45em;
 }
 
@@ -119,7 +119,7 @@ nav {
 }
 
 @media (max-width: 520px) {
-  .resume {
+  .cv {
     display: none;
   }
 }

@@ -24,7 +24,6 @@
 
 html {
   background: var(--ground);
-  scroll-behavior: smooth;
   scroll-padding-top: 88px;
   scrollbar-color: var(--wall) var(--ground);
 }
@@ -177,12 +176,6 @@ textarea {
 
 .text-button:hover {
   color: var(--accent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 }
 
 html {
