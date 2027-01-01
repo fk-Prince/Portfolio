@@ -1,12 +1,11 @@
 <script setup>
-import { defineAsyncComponent, onBeforeUnmount, onMounted } from 'vue'
+import { onBeforeUnmount, onMounted } from 'vue'
 import { startJumps, stopJumps } from './lib/jump'
 import SiteHeader from './components/SiteHeader.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import MazeTrail from './components/MazeTrail.vue'
+import ProjectPopup from './components/ProjectPopup.vue'
 import SnakeLine from './components/SnakeLine.vue'
-
-const SnakeKit = import.meta.env.DEV ? defineAsyncComponent(() => import('./components/SnakeKit.vue')) : null
 
 onMounted(startJumps)
 onBeforeUnmount(stopJumps)
@@ -21,7 +20,7 @@ onBeforeUnmount(stopJumps)
   <SiteFooter />
   <SnakeLine />
   <MazeTrail :key="$route.path" />
-  <component :is="SnakeKit" v-if="SnakeKit" />
+  <ProjectPopup />
 </template>
 
 <style scoped>

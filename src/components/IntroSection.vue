@@ -96,8 +96,11 @@ h2 {
   .face {
     grid-column: 1;
     grid-row: auto;
-    width: 168px;
+    order: -1;
+    justify-self: center;
+    width: clamp(150px, 46%, 260px);
     aspect-ratio: 1;
+    border-radius: 50%;
   }
 
   .follow {

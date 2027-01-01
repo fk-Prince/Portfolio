@@ -1,10 +1,11 @@
 <script setup>
 import { imageSet, imageUrl, stageSizes } from '../lib/image'
+import { openPopup } from '../lib/popup'
+import AppIcon from './AppIcon.vue'
 
 defineProps({
   project: { type: Object, required: true },
   screen: { type: Object, default: undefined },
-  playing: { type: Boolean, default: false },
   lazy: { type: Boolean, default: false },
 })
 </script>
@@ -17,16 +18,17 @@ defineProps({
         <span class="quiet">{{ system.text }}</span>
       </li>
     </ul>
-    <img v-else-if="playing" :src="imageUrl(project.clip.image)" :alt="project.clip.alt" />
-    <img
-      v-else
-      :key="screen.image"
-      :loading="lazy ? 'lazy' : undefined"
-      :src="imageUrl(screen.image)"
-      :srcset="screen.logo || screen.single ? undefined : imageSet(screen.image)"
-      :sizes="stageSizes"
-      :alt="screen.alt"
-    />
+    <button v-else class="open" type="button" aria-haspopup="dialog" :aria-label="`${screen.alt}. Open larger`" @click="openPopup(project, 'photo')">
+      <img
+        :key="screen.image"
+        :loading="lazy ? 'lazy' : undefined"
+        :src="imageUrl(screen.image)"
+        :srcset="screen.logo || screen.single ? undefined : imageSet(screen.image)"
+        :sizes="stageSizes"
+        :alt="screen.alt"
+      />
+      <span class="hint"><AppIcon name="expand" /></span>
+    </button>
     <slot />
   </div>
 </template>
@@ -40,6 +42,40 @@ defineProps({
   background: var(--raised);
 }
 
+.open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.open:focus-visible {
+  outline-offset: -4px;
+}
+
+.hint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--ground);
+  color: var(--ink);
+  transition: color 150ms, background-color 150ms;
+}
+
+@media (hover: hover) {
+  .open:hover .hint {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
 .picture img {
   width: 100%;
   height: 100%;
@@ -47,9 +83,12 @@ defineProps({
   object-position: 50% 0;
 }
 
-.picture.logo {
+.picture.logo .open {
   display: grid;
   place-items: center;
+}
+
+.picture.logo {
   background: #2e0719;
 }
 

@@ -65,7 +65,7 @@ export const projects = [
     stack: 'Laravel, Nuxt, MySQL, Xendit',
     repo: 'https://github.com/fk-Prince/AMUMA',
     screens: [
-      { name: 'Home', image: 'amuma-home', alt: 'AMUMA home page with a preview of the agency dashboard', text: 'Agencies handle bookings, patients, schedules and billing in one place, and families use it to find care.' },
+      { name: 'Home', image: 'amuma-home', size: [1600, 800], alt: 'AMUMA home page with a preview of the agency dashboard', text: 'Agencies handle bookings, patients, schedules and billing in one place, and families use it to find care.' },
     ],
   },
   {
@@ -76,7 +76,7 @@ export const projects = [
     stack: 'Laravel, Nuxt, PostgreSQL, Microsoft sign-in',
     note: 'This is just a demo. It is not actually connected to ENJ.',
     repo: 'https://github.com/fk-Prince/ENJ-ELMS-PORTAL',
-    screens: [{ name: 'Home', image: 'elms-home', alt: 'ENJ ELMS and portal student home page with courses, a calendar and a to-do list', text: 'It finds a time, a teacher and a room for each class, checks prerequisites at enrollment, and hands in a quiz when time runs out.' }],
+    screens: [{ name: 'Home', image: 'elms-home', size: [1600, 775], alt: 'ENJ ELMS and portal student home page with courses, a calendar and a to-do list', text: 'It finds a time, a teacher and a room for each class, checks prerequisites at enrollment, and hands in a quiz when time runs out.' }],
   },
   {
     id: 'fanvoy',
@@ -86,7 +86,7 @@ export const projects = [
     stack: 'Expo, React Native, TypeScript, Laravel',
     note: 'Shared hotel and cost splitting are not built yet.',
     repo: 'https://github.com/fk-Prince/Fanvoy',
-    screens: [{ name: 'Logo', image: 'fanvoy-logo', logo: true, alt: 'Fanvoy logo', text: 'It suggests small groups going to the same show and explains why each one fits. Sign-up, matching, chat and trip plans are written.' }],
+    screens: [{ name: 'Logo', image: 'fanvoy-logo', size: [900, 250], logo: true, alt: 'Fanvoy logo', text: 'It suggests small groups going to the same show and explains why each one fits. Sign-up, matching, chat and trip plans are written.' }],
   },
   {
     id: 'maze-runner',
@@ -97,8 +97,8 @@ export const projects = [
     note: 'Character design by a collaborator. For Windows. It may show a warning first, because the game is not signed.',
     repo: 'https://github.com/fk-Prince/MazeRunner',
     download: 'https://github.com/fk-Prince/MazeRunner/releases/latest/download/MazeRunner.exe',
-    clip: { image: 'maze-runner-play', alt: 'Maze Runner being played: the hero moves through a dark maze in a circle of light' },
-    screens: [{ name: 'Boss', image: 'maze-runner', alt: 'Maze Runner boss fight inside a circle of light in a stone maze', text: 'Enemies hunt the player with a breadth-first search. The maze line on the home page finds its way with the same method.' }],
+    clip: { image: 'maze-runner-play', size: [720, 407], alt: 'Maze Runner being played: the hero moves through a dark maze in a circle of light' },
+    screens: [{ name: 'Boss', image: 'maze-runner', size: [1200, 678], alt: 'Maze Runner boss fight inside a circle of light in a stone maze', text: 'Enemies hunt the player with a breadth-first search. The maze line on the home page finds its way with the same method.' }],
   },
   {
     id: 'blackjack',
@@ -108,7 +108,7 @@ export const projects = [
     stack: 'Java',
     note: '',
     repo: 'https://github.com/fk-Prince/BlackJack',
-    screens: [{ name: 'Table', image: 'blackjack', single: true, alt: 'Blackjack table with a dealer and players in their seats', text: 'Players sit down, swap seats by dragging, then hit or stand while the dealer waits with a hidden card.' }],
+    screens: [{ name: 'Table', image: 'blackjack', size: [960, 644], single: true, alt: 'Blackjack table with a dealer and players in their seats', text: 'Players sit down, swap seats by dragging, then hit or stand while the dealer waits with a hidden card.' }],
   },
   {
     id: 'kick',
@@ -119,7 +119,7 @@ export const projects = [
     note: 'For Windows 10 and 11. It may show a warning first, because the app is not signed.',
     repo: 'https://github.com/fk-Prince/KickChatBot',
     download: 'https://github.com/fk-Prince/KickChatBot/releases/latest/download/KickAutoChat.exe',
-    screens: [{ name: 'Window', image: 'kick-chatbot', alt: 'Kick Chatbot window with a list of messages to repeat, the channel and the waiting times', text: 'You write a list and it sends the messages in turn, filling in the game, viewer count and time live. It slows down when Kick asks it to, and your login stays encrypted on your PC.' }],
+    screens: [{ name: 'Window', image: 'kick-chatbot', size: [1600, 800], alt: 'Kick Chatbot window with a list of messages to repeat, the channel and the waiting times', text: 'You write a list and it sends the messages in turn, filling in the game, viewer count and time live. It slows down when Kick asks it to, and your login stays encrypted on your PC.' }],
   },
   {
     id: 'desktop',

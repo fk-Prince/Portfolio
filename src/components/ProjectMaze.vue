@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { createMaze } from '../lib/maze'
 import { mainProjects as projects } from '../data/site'
 import { imageSet, imageUrl, stageSizes } from '../lib/image'
+import AppIcon from './AppIcon.vue'
 import ProjectStage from './ProjectStage.vue'
 
 const board = ref(null)
@@ -136,7 +137,7 @@ function measure() {
 
 onMounted(async () => {
   measure()
-  resizer = new ResizeObserver(measure)
+  resizer = new ResizeObserver(() => requestAnimationFrame(measure))
   resizer.observe(board.value)
   resizer.observe(list.value)
   await document.fonts.ready
@@ -171,7 +172,7 @@ onBeforeUnmount(() => {
         <h2 id="projects-title">Projects</h2>
         <p class="quiet">Pick a name. Its project opens when the line gets through.</p>
       </div>
-      <a class="outline" href="/projects">View all projects</a>
+      <a class="outline all" href="/projects">View all projects<AppIcon name="arrow-right" /></a>
     </div>
 
     <div ref="board" class="board" :class="{ wide }" :style="{ '--cell': `${cell}px`, '--maze': `${cols * cell}px` }">
@@ -223,6 +224,15 @@ onBeforeUnmount(() => {
   align-items: end;
   justify-content: space-between;
   gap: 20px 32px;
+}
+
+.all .icon {
+  color: var(--accent);
+  transition: transform 260ms var(--ease);
+}
+
+.all:hover .icon {
+  transform: translateX(4px);
 }
 
 .head .quiet {

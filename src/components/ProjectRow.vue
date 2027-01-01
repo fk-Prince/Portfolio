@@ -8,7 +8,6 @@ const props = defineProps({ project: { type: Object, required: true } })
 const screen = props.project.screens?.[0]
 const row = ref(null)
 const seen = ref(false)
-const playing = ref(false)
 let watcher
 
 onMounted(() => {
@@ -28,14 +27,14 @@ onBeforeUnmount(() => watcher?.disconnect())
 
 <template>
   <article ref="row" class="row" :aria-labelledby="`name-${project.id}`">
-    <ProjectPicture class="shot" :class="{ seen }" :project="project" :screen="screen" :playing="playing" lazy>
+    <ProjectPicture class="shot" :class="{ seen }" :project="project" :screen="screen" lazy>
       <FloodReveal v-if="seen" :cols="16" :rows="8" :start="0" :time="520" />
     </ProjectPicture>
     <div class="about">
       <h2 :id="`name-${project.id}`">{{ project.name }}</h2>
       <p class="lead">{{ project.text }}</p>
       <p v-if="screen" class="quiet">{{ screen.text }}</p>
-      <ProjectFacts v-model:playing="playing" class="facts" :project="project" />
+      <ProjectFacts class="facts" :project="project" />
     </div>
   </article>
 </template>

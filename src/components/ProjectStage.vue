@@ -13,7 +13,6 @@ const props = defineProps({
 })
 
 const picked = ref(0)
-const playing = ref(false)
 const turns = ref(0)
 const columns = 16
 const lines = 8
@@ -30,7 +29,6 @@ watch(
   () => props.project.id,
   () => {
     picked.value = 0
-    playing.value = false
   },
   { flush: 'sync' },
 )
@@ -40,7 +38,7 @@ watch(
   <div class="stage" :class="[side, { waiting }]">
     <Transition name="open" :duration="{ enter: 240, leave: 90 }">
       <div :key="project.id" class="inside">
-        <ProjectPicture :project="project" :screen="screen" :playing="playing">
+        <ProjectPicture :project="project" :screen="screen">
           <FloodReveal v-if="round + turns > 0" :key="`${round}-${turns}`" :cols="columns" :rows="lines" :start="door" :time="340" />
         </ProjectPicture>
 
@@ -53,7 +51,7 @@ watch(
             <h3>{{ project.text }}</h3>
             <p v-if="screen" class="quiet">{{ screen.text }}</p>
           </div>
-          <ProjectFacts v-model:playing="playing" :project="project" />
+          <ProjectFacts :project="project" />
         </div>
       </div>
     </Transition>

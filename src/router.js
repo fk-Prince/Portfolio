@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { closePopup, popup } from './lib/popup'
 import HomePage from './pages/HomePage.vue'
 import ProjectsPage from './pages/ProjectsPage.vue'
 
@@ -10,6 +11,12 @@ export const router = createRouter({
     { path: '/:rest(.*)*', redirect: '/' },
   ],
   scrollBehavior: (to, from, saved) => (to.hash ? false : (saved ?? { top: 0, behavior: 'instant' })),
+})
+
+router.beforeEach(() => {
+  if (!popup.value) return true
+  closePopup()
+  return false
 })
 
 router.afterEach((to) => {

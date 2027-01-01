@@ -9,7 +9,7 @@
   --quiet: #a9a9a6;
   --accent: #ff6b3d;
   --accent-ink: #160803;
-  --snake: #ff6b3d;
+  --snake: #a9a9a6;
   --snake-strength: 0.13;
   --snake-width: clamp(12px, 1.7vw, 24px);
   --font: 'Familjen Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
@@ -29,6 +29,11 @@ html {
   background: var(--ground);
   scroll-padding-top: 88px;
   scrollbar-color: var(--wall) var(--ground);
+}
+
+html.held {
+  overflow: hidden;
+  scrollbar-gutter: stable;
 }
 
 body {
