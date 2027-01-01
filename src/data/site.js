@@ -145,3 +145,10 @@ export const education = [
   { name: 'BS Information Technology', text: 'STI College Davao', when: '2023 to 2027' },
   { name: 'Accountancy, Business and Management', text: 'Davao City National High School', when: '2021 to 2023' },
 ]
+
+export const quote = {
+  first: 'Dream as if you will live forever',
+  second: 'and live as if you’ll die today.',
+  song: 'C.h.a.o.s.m.y.t.h.',
+  artist: 'ONE OK ROCK',
+}
