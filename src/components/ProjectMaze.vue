@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { createMaze } from '../lib/maze'
-import { projects } from '../data/site'
+import { mainProjects as projects } from '../data/site'
 import { imageSet, imageUrl, stageSizes } from '../lib/image'
 import ProjectStage from './ProjectStage.vue'
 
@@ -167,8 +167,11 @@ onBeforeUnmount(() => {
 <template>
   <section id="projects" class="wrap projects" aria-labelledby="projects-title">
     <div class="head">
-      <h2 id="projects-title">Projects</h2>
-      <p class="quiet">Pick a name. Its project opens when the line gets through.</p>
+      <div>
+        <h2 id="projects-title">Projects</h2>
+        <p class="quiet">Pick a name. Its project opens when the line gets through.</p>
+      </div>
+      <a class="outline" href="/projects">View all projects</a>
     </div>
 
     <div ref="board" class="board" :class="{ wide }" :style="{ '--cell': `${cell}px`, '--maze': `${cols * cell}px` }">
@@ -215,8 +218,15 @@ onBeforeUnmount(() => {
 }
 
 .head {
-  display: grid;
-  gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+
+.head .quiet {
+  margin-top: 12px;
 }
 
 .board {

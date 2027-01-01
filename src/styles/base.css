@@ -9,6 +9,9 @@
   --quiet: #a9a9a6;
   --accent: #ff6b3d;
   --accent-ink: #160803;
+  --snake: #ff6b3d;
+  --snake-strength: 0.13;
+  --snake-width: clamp(12px, 1.7vw, 24px);
   --font: 'Familjen Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
   --page: min(1280px, 100vw - 40px);
   --gap: clamp(88px, 11vw, 160px);
@@ -123,6 +126,24 @@ textarea {
   border-radius: 4px;
 }
 
+#app {
+  position: relative;
+  isolation: isolate;
+}
+
+.snake-path {
+  fill: none;
+  stroke: var(--snake);
+  stroke-width: var(--snake-width);
+  opacity: var(--snake-strength);
+}
+
+@media print {
+  .snake-path {
+    display: none;
+  }
+}
+
 .wrap {
   width: var(--page);
   margin-inline: auto;
@@ -157,6 +178,24 @@ textarea {
 
 .action:active {
   background: #e95a2e;
+}
+
+.outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 52px;
+  padding: 0 1.4em;
+  border: 1px solid var(--field);
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: border-color 150ms;
+}
+
+.outline:hover {
+  border-color: var(--accent);
 }
 
 .text-button {

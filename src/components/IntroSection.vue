@@ -19,7 +19,7 @@ import SocialLinks from './SocialLinks.vue'
       <p>{{ intro.more }}</p>
       <div class="next">
         <a class="action" href="#contact"><AppIcon name="mail" />Tell me what you need</a>
-        <a class="cv" :href="cvUrl" download><AppIcon name="download" />Download CV</a>
+        <a class="outline cv" :href="cvUrl" download><AppIcon name="download" />Download CV</a>
       </div>
     </div>
     <SocialLinks class="follow" />
@@ -81,24 +81,6 @@ h2 {
   flex-wrap: wrap;
   gap: 12px 16px;
   margin-top: 10px;
-}
-
-.cv {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  min-height: 52px;
-  padding: 0 1.4em;
-  border: 1px solid var(--field);
-  border-radius: 8px;
-  font-size: 1.1rem;
-  font-weight: 650;
-  text-decoration: none;
-  transition: border-color 150ms;
-}
-
-.cv:hover {
-  border-color: var(--accent);
 }
 
 .follow {

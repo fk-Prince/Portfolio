@@ -1,3 +1,5 @@
+import { router } from '../router'
+
 function find(hash) {
   return hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
 }
@@ -40,15 +42,21 @@ function glide(target) {
   frame = requestAnimationFrame(step)
 }
 
-function click(event) {
+async function click(event) {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-  const link = event.target.closest?.('a[href^="#"]')
-  const target = link && find(link.hash)
-  if (!target) return
+  const link = event.target.closest?.('a[href]')
+  if (!link || link.target || link.hasAttribute('download') || link.origin !== location.origin) return
   event.preventDefault()
+  const moved = link.pathname !== location.pathname
+  if (moved) {
+    halt()
+    await router.push(link.pathname)
+    await new Promise(requestAnimationFrame)
+  }
+  const target = find(link.hash) ?? document.getElementById('main')
   if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
   target.focus({ preventScroll: true })
-  glide(target)
+  if (link.hash || !moved) glide(target)
 }
 
 export function startJumps() {

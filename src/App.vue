@@ -1,14 +1,12 @@
 <script setup>
-import { onBeforeUnmount, onMounted } from 'vue'
+import { defineAsyncComponent, onBeforeUnmount, onMounted } from 'vue'
 import { startJumps, stopJumps } from './lib/jump'
 import SiteHeader from './components/SiteHeader.vue'
-import IntroSection from './components/IntroSection.vue'
-import ProjectMaze from './components/ProjectMaze.vue'
-import SkillList from './components/SkillList.vue'
-import EducationList from './components/EducationList.vue'
-import ContactForm from './components/ContactForm.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import MazeTrail from './components/MazeTrail.vue'
+import SnakeLine from './components/SnakeLine.vue'
+
+const SnakeKit = import.meta.env.DEV ? defineAsyncComponent(() => import('./components/SnakeKit.vue')) : null
 
 onMounted(startJumps)
 onBeforeUnmount(stopJumps)
@@ -18,14 +16,12 @@ onBeforeUnmount(stopJumps)
   <a class="skip" href="#main">Skip to content</a>
   <SiteHeader />
   <main id="main" tabindex="-1">
-    <IntroSection />
-    <ProjectMaze />
-    <SkillList />
-    <EducationList />
-    <ContactForm />
+    <RouterView />
   </main>
   <SiteFooter />
-  <MazeTrail />
+  <SnakeLine />
+  <MazeTrail :key="$route.path" />
+  <component :is="SnakeKit" v-if="SnakeKit" />
 </template>
 
 <style scoped>

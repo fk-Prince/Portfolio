@@ -7,7 +7,6 @@ const grow = 60
 const longest = 46
 let pen
 let colours
-let maze
 let frame = 0
 let trail = []
 let here = null
@@ -20,6 +19,8 @@ function size() {
 }
 
 function grid() {
+  const maze = document.querySelector('.maze')
+  if (!maze) return { left: 0, top: -window.scrollY, unit: 24 }
   const box = maze.getBoundingClientRect()
   return { left: box.left, top: box.top, unit: box.width / maze.viewBox.baseVal.width }
 }
@@ -108,7 +109,6 @@ function draw(now) {
 }
 
 onMounted(() => {
-  maze = document.querySelector('.maze')
   pen = canvas.value.getContext('2d')
   const style = getComputedStyle(document.documentElement)
   colours = { wall: style.getPropertyValue('--field').trim(), accent: style.getPropertyValue('--accent').trim() }
