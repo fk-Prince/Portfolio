@@ -64,8 +64,17 @@ export const projects = [
     role: 'Tech lead and full-stack developer, team of four, 2026',
     stack: 'Laravel, Nuxt, MySQL, Xendit',
     repo: 'https://github.com/fk-Prince/AMUMA',
+    clip: { video: 'amuma', thumb: 'amuma-video', size: [1600, 900], alt: 'AMUMA introduction: from scattered paper records to booking care, assigning rooms, running every branch and paying online' },
     screens: [
       { name: 'Home', image: 'amuma-home', size: [1600, 800], alt: 'AMUMA home page with a preview of the agency dashboard', text: 'Agencies handle bookings, patients, schedules and billing in one place, and families use it to find care.' },
+    ],
+    more: [
+      { image: 'amuma-booking', size: [1600, 900], alt: 'AMUMA booking request where a family picks the type of care and its steps' },
+      { image: 'amuma-rooms', size: [1600, 900], alt: 'AMUMA facility admission with a common room and a VIP room to choose from' },
+      { image: 'amuma-branch', size: [1600, 900], alt: 'AMUMA branch dashboard with patients, bed occupancy, bookings and the schedule for today' },
+      { image: 'amuma-overview', size: [1600, 900], alt: 'AMUMA executive overview comparing all branches with revenue by month' },
+      { image: 'amuma-payments', size: [1600, 900], alt: 'AMUMA online payment of a balance by card or GCash in place of a paper invoice' },
+      { image: 'amuma-plans', size: [1600, 900], alt: 'AMUMA subscription plans for homecare, in-house facilities or both' },
     ],
   },
   {
