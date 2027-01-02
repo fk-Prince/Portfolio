@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { createMaze } from '../lib/maze'
-import { mainProjects as projects } from '../data/site'
+import { homeProjects as projects } from '../data/site'
 import { imageSet, imageUrl, stageSizes } from '../lib/image'
 import AppIcon from './AppIcon.vue'
 import ProjectStage from './ProjectStage.vue'

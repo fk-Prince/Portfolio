@@ -159,6 +159,26 @@ export const projects = [
     ],
   },
   {
+    id: 'quizmo',
+    extra: true,
+    name: 'QuizMo',
+    text: 'Turns a PDF reviewer into a quiz with the answers.',
+    role: 'Full-stack developer, 2027',
+    stack: 'Laravel, Nuxt, PostgreSQL, Gemini',
+    site: 'https://quiz-more.vercel.app',
+    repo: 'https://github.com/fk-Prince/QuizMo',
+    clip: { video: 'quizmo', thumb: 'quizmo-video', size: [1600, 900], alt: 'QuizMo introduction: from rereading forty pages to dropping in PDFs, checking the questions, taking the quiz, flipping flashcards and downloading it on paper' },
+    screens: [{ name: 'Home', image: 'quizmo-home', size: [1600, 800], alt: 'QuizMo home page with the words Turn your reviewer into a quiz and a sample question to try', text: 'Each question shows its answer and the PDF page it came from, so you can check it and fix it before you study.' }],
+    more: [
+      { image: 'quizmo-make', size: [1600, 900], alt: 'QuizMo form with two PDFs added and choices for how many questions, how hard and which types' },
+      { image: 'quizmo-questions', size: [1600, 900], alt: 'QuizMo list of written questions with the right answer marked and the page it came from' },
+      { image: 'quizmo-answer', size: [1600, 900], alt: 'QuizMo quiz showing that the answer is correct, with a short explanation' },
+      { image: 'quizmo-score', size: [1600, 900], alt: 'QuizMo score of 8 out of 10 with every answer marked below it' },
+      { image: 'quizmo-flashcards', size: [1600, 900], alt: 'QuizMo flashcard turned over to its answer, with buttons to review it again or mark it as known' },
+      { image: 'quizmo-pdf', size: [1600, 900], alt: 'QuizMo choices for downloading a quiz as a PDF, with or without the answers' },
+    ],
+  },
+  {
     id: 'desktop',
     extra: true,
     name: 'Desktop systems',
@@ -175,7 +195,12 @@ export const projects = [
   },
 ]
 
-export const mainProjects = projects.filter((project) => !project.extra)
+const others = projects.filter((project) => project.extra).flatMap((project) => project.systems ?? [project])
+
+export const homeProjects = [
+  ...projects.filter((project) => !project.extra),
+  { id: 'more', name: `${others.length}+ more`, items: others },
+]
 
 export const education = [
   { name: 'CodeFest champion', icon: 'trophy', text: 'First place in a programming competition', when: '2024' },

@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import AppIcon from './AppIcon.vue'
 import FloodReveal from './FloodReveal.vue'
 import ProjectFacts from './ProjectFacts.vue'
+import ProjectMore from './ProjectMore.vue'
 import ProjectPicture from './ProjectPicture.vue'
 import ScreenText from './ScreenText.vue'
 
@@ -38,7 +39,10 @@ watch(
 <template>
   <div class="stage" :class="[side, { waiting }]">
     <Transition name="open" :duration="{ enter: 240, leave: 90 }">
-      <div :key="project.id" class="inside">
+      <ProjectMore v-if="project.items" :key="project.id" class="inside" :items="project.items">
+        <FloodReveal v-if="round > 0" :key="round" :cols="columns" :rows="lines" :start="door" :time="340" />
+      </ProjectMore>
+      <div v-else :key="project.id" class="inside">
         <ProjectPicture :project="project" :screen="screen">
           <FloodReveal v-if="round + turns > 0" :key="`${round}-${turns}`" :cols="columns" :rows="lines" :start="door" :time="340" />
         </ProjectPicture>
@@ -47,7 +51,7 @@ watch(
           <button v-for="(item, index) in project.screens" :key="item.name" type="button" :aria-pressed="picked === index" @click="pick(index)"><AppIcon :name="item.icon" /><span>{{ item.name }}</span></button>
         </div>
 
-        <div class="about" :class="{ roomy: project.download }">
+        <div class="about" :class="{ roomy: project.download || project.site }">
           <div class="story">
             <h3>{{ project.text }}</h3>
             <ScreenText v-if="screen" :key="screen.text" :screen="screen" />
