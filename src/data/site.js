@@ -119,7 +119,7 @@ export const projects = [
     note: 'For Windows 10 and 11. It may show a warning first, because the app is not signed.',
     repo: 'https://github.com/fk-Prince/KickChatBot',
     download: 'https://github.com/fk-Prince/KickChatBot/releases/latest/download/KickAutoChat.exe',
-    screens: [{ name: 'Window', image: 'kick-chatbot', size: [1600, 800], alt: 'Kick Chatbot window with a list of messages to repeat, the channel and the waiting times', text: 'You write a list and it sends the messages in turn, filling in the game, viewer count and time live. It slows down when Kick asks it to, and your login stays encrypted on your PC.' }],
+    screens: [{ name: 'Window', image: 'kick-chatbot', size: [1600, 800], alt: 'Kick Chatbot window with a list of messages to repeat, the live chat, the channel and the waiting times', text: 'You write a list and it sends the messages in turn, filling in the game, viewer count and time live, while the live chat shows beside it. It slows down when Kick asks it to, and your login stays encrypted on your PC.' }],
   },
   {
     id: 'desktop',
