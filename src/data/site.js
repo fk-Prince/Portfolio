@@ -124,7 +124,13 @@ export const projects = [
     stack: 'Java',
     note: '',
     repo: 'https://github.com/fk-Prince/BlackJack',
-    screens: [{ name: 'Table', image: 'blackjack', size: [960, 644], single: true, alt: 'Blackjack table with a dealer and players in their seats', text: 'Players sit down, swap seats by dragging, then hit or stand while the dealer waits with a hidden card.' }],
+    clip: { video: 'blackjack', thumb: 'blackjack-menu', size: [1600, 1050], alt: 'Blackjack being played: four players sit down, one drags a seat, everyone hits or stands, and the results show who beat the dealer' },
+    screens: [{ name: 'Table', image: 'blackjack', size: [1600, 1050], alt: 'Blackjack table with a dealer and four players choosing to hit or stand', text: 'Players sit down, swap seats by dragging, then hit or stand while the dealer waits with a hidden card.' }],
+    more: [
+      { image: 'blackjack-menu', size: [1600, 1050], alt: 'Blackjack main menu with play, credits and exit' },
+      { image: 'blackjack-seats', size: [1600, 1050], alt: 'A player dragging a seat to another place at the Blackjack table' },
+      { image: 'blackjack-results', size: [1600, 1050], alt: 'Blackjack results with the dealer bust, three winners and one player who lost' },
+    ],
   },
   {
     id: 'kick',
