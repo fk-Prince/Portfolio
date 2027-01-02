@@ -1,5 +1,4 @@
 <script setup>
-import { openPopup } from '../lib/popup'
 import AppIcon from './AppIcon.vue'
 import OutLink from './OutLink.vue'
 
@@ -11,7 +10,6 @@ defineProps({ project: { type: Object, required: true } })
     <p>{{ project.role }}</p>
     <p class="quiet">{{ project.stack }}</p>
     <p v-if="project.note" class="quiet">{{ project.note }}</p>
-    <button v-if="project.clip" class="text-button" type="button" aria-haspopup="dialog" @click="openPopup(project)"><AppIcon name="play" />Watch the video</button>
     <div v-if="project.download || project.repo" class="go">
       <a v-if="project.download" class="outline get" :href="project.download"><AppIcon name="download" />Download .exe</a>
       <OutLink v-if="project.repo" :href="project.repo">See the code</OutLink>

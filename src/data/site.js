@@ -126,7 +126,7 @@ export const projects = [
     repo: 'https://github.com/fk-Prince/KickChatBot',
     download: 'https://github.com/fk-Prince/KickChatBot/releases/latest/download/KickAutoChat.exe',
     clip: { video: 'kick-chatbot', size: [1600, 800], alt: 'Kick Chatbot sending a list of messages on a timer while viewers reply in the live chat' },
-    screens: [{ name: 'Window', image: 'kick-chatbot', size: [1600, 800], alt: 'Kick Chatbot window with a list of messages to repeat, the live chat, the channel and the waiting times', text: 'You write a list and it sends the messages in turn, filling in the game, viewer count and time live, while the live chat shows beside it. It slows down when Kick asks it to, and your login stays encrypted on your PC.' }],
+    screens: [{ name: 'Window', image: 'kick-chatbot', size: [1600, 800], alt: 'Kick Chatbot window with a switch between two bots, a list of messages to repeat, the live chat, the channel and the waiting times', text: 'You write a list and it sends the messages in turn, filling in the game, viewer count and time live, while the live chat shows beside it. Two bots can run in the same window, each with its own account. It slows down when Kick asks it to, and your login stays encrypted on your PC.' }],
     more: [
       { image: 'kick-chatbot-copy', size: [1600, 800], alt: 'Kick Chatbot set to repeat the latest message someone else types in chat' },
       { image: 'kick-chatbot-compact', size: [1200, 900], alt: 'Kick Chatbot in a smaller window with the live chat below the messages' },
