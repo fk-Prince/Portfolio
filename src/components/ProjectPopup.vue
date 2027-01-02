@@ -1,15 +1,20 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { closePopup, openPopup, popup } from '../lib/popup'
-import { imageUrl } from '../lib/image'
+import { imageUrl, videoUrl } from '../lib/image'
+import { mediaOf, stripOf } from '../lib/media'
 import AppIcon from './AppIcon.vue'
 
 const box = ref(null)
 const frame = ref(null)
 const big = ref(false)
 const project = computed(() => popup.value?.project)
-const playing = computed(() => popup.value?.kind === 'video')
-const item = computed(() => (playing.value ? project.value.clip : project.value?.screens[0]))
+const room = ref(6)
+const items = computed(() => (project.value ? mediaOf(project.value) : []))
+const index = computed(() => popup.value?.index ?? 0)
+const item = computed(() => items.value[index.value])
+const strip = computed(() => stripOf(items.value.length, index.value, room.value))
+const thumbs = computed(() => items.value.slice(strip.value.start, strip.value.end).map((media, place) => ({ media, at: strip.value.start + place })))
 const ratio = computed(() => (item.value ? item.value.size[0] / item.value.size[1] : 2))
 const page = document.documentElement
 
@@ -22,6 +27,28 @@ watch(popup, async (now, before) => {
   }
   if (!now && before) page.classList.remove('held')
 })
+
+function fit() {
+  room.value = window.innerWidth < 700 ? 4 : 6
+}
+
+function show(at) {
+  const count = items.value.length
+  openPopup(project.value, (at + count) % count)
+}
+
+function step(event, by) {
+  if (items.value.length < 2 || event.target.tagName === 'VIDEO') return
+  event.preventDefault()
+  show(index.value + by)
+}
+
+onMounted(() => {
+  fit()
+  window.addEventListener('resize', fit)
+})
+
+onBeforeUnmount(() => window.removeEventListener('resize', fit))
 
 async function zoom() {
   big.value = !big.value
@@ -36,20 +63,26 @@ function outside(event) {
 </script>
 
 <template>
-  <dialog v-if="popup" ref="box" class="popup" :aria-label="`${project.name}, ${playing ? 'video' : 'photo'}`" :style="{ '--ratio': ratio, '--most': `${item.size[0] * 1.5}px` }" @click="outside" @close="closePopup">
+  <dialog v-if="popup" ref="box" class="popup" :class="{ many: items.length > 1 }" :aria-label="`${project.name}, ${item.playable ? 'video' : 'photo'}`" :style="{ '--ratio': ratio, '--most': `${item.size[0] * 1.5}px` }" @click="outside" @close="closePopup" @keydown.left="step($event, -1)" @keydown.right="step($event, 1)">
     <div class="inside">
       <div class="top">
         <h2>{{ project.name }}</h2>
         <button class="close" type="button" aria-label="Close" @click="box.close()"><AppIcon name="close" /></button>
       </div>
       <div ref="frame" class="frame" :class="{ big, logo: item.logo }" :tabindex="big ? 0 : undefined">
-        <img :key="item.image" :src="imageUrl(item.image)" :width="item.size[0]" :height="item.size[1]" :alt="item.alt" />
+        <video v-if="item.video" :key="item.video" :src="videoUrl(item.video)" :poster="imageUrl(item.thumb)" :width="item.size[0]" :height="item.size[1]" :aria-label="item.alt" autoplay muted loop playsinline controls />
+        <img v-else :key="item.image" :src="imageUrl(item.image)" :width="item.size[0]" :height="item.size[1]" :alt="item.alt" />
       </div>
       <div class="bottom">
-        <template v-if="project.clip">
-          <button type="button" :aria-pressed="!playing" @click="openPopup(project, 'photo')"><AppIcon name="image" /><span>Photo</span></button>
-          <button type="button" :aria-pressed="playing" @click="openPopup(project, 'video')"><AppIcon name="play" /><span>Video</span></button>
-        </template>
+        <div v-if="items.length > 1" class="strip" role="group" :aria-label="`${project.name} videos and photos`">
+          <button class="move back" type="button" aria-label="Previous" @click="show(index - 1)"><AppIcon name="arrow-right" /></button>
+          <button v-for="{ media, at } in thumbs" :key="at" class="thumb" type="button" :aria-pressed="at === index" :aria-label="`${media.playable ? 'Video' : 'Photo'} ${at + 1} of ${items.length}`" @click="show(at)">
+            <img :src="imageUrl(media.thumb ?? media.image)" alt="" />
+            <span v-if="media.playable" class="mark"><AppIcon name="play" /></span>
+          </button>
+          <button v-if="strip.rest" class="thumb rest" type="button" :aria-label="`Show ${strip.rest} more`" @click="show(strip.end)">+{{ strip.rest }}</button>
+          <button class="move" type="button" aria-label="Next" @click="show(index + 1)"><AppIcon name="arrow-right" /></button>
+        </div>
         <button v-if="!item.logo" class="zoom" type="button" @click="zoom"><AppIcon name="expand" /><span>{{ big ? 'Fit to screen' : 'Make it bigger' }}</span></button>
       </div>
     </div>
@@ -58,7 +91,8 @@ function outside(event) {
 
 <style scoped>
 .popup {
-  width: min(1280px, 100vw - 24px, var(--most), (100dvh - 176px) * var(--ratio));
+  --bars: 176px;
+  width: min(1280px, 100vw - 24px, var(--most), (100dvh - var(--bars)) * var(--ratio));
   min-width: min(340px, 100vw - 24px);
   max-width: none;
   max-height: none;
@@ -69,6 +103,10 @@ function outside(event) {
   color: var(--ink);
   overflow: visible;
   cursor: var(--arrow);
+}
+
+.popup.many {
+  --bars: 210px;
 }
 
 .popup::backdrop {
@@ -113,20 +151,66 @@ button {
   font-weight: 600;
 }
 
-button:hover,
-button[aria-pressed='true'] {
+button:hover {
   color: var(--ink);
 }
 
-button[aria-pressed='true'] .icon {
-  color: var(--accent);
+.strip {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  padding-block: 8px 2px;
 }
 
-button[aria-pressed='true'] span:last-child {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.4em;
+.move {
+  flex: none;
+  justify-content: center;
+  width: 44px;
+  font-size: 1.3rem;
+}
+
+.back .icon {
+  transform: scaleX(-1);
+}
+
+.thumb {
+  position: relative;
+  flex: 0 1 108px;
+  justify-content: center;
+  min-width: 0;
+  height: 58px;
+  overflow: hidden;
+  border: 2px solid var(--wall);
+  border-radius: 6px;
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.thumb:hover {
+  border-color: var(--quiet);
+}
+
+.thumb[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.45);
+  font-size: 1.1rem;
 }
 
 .close {
@@ -152,7 +236,9 @@ button[aria-pressed='true'] span:last-child {
   background: #2e0719;
 }
 
+.frame video,
 .frame img {
+  display: block;
   width: 100%;
   height: auto;
 }
@@ -177,6 +263,23 @@ button[aria-pressed='true'] span:last-child {
   .bottom {
     font-size: 1rem;
   }
+
+  .popup.many {
+    --bars: 250px;
+  }
+
+  .strip {
+    flex-basis: 100%;
+    gap: 6px;
+  }
+
+  .move {
+    width: 40px;
+  }
+
+  .thumb {
+    height: 46px;
+  }
 }
 
 @media (max-width: 700px) and (orientation: portrait) {
@@ -190,6 +293,7 @@ button[aria-pressed='true'] span:last-child {
     overscroll-behavior: contain;
   }
 
+  .frame.big video,
   .frame.big img {
     width: auto;
     max-width: none;

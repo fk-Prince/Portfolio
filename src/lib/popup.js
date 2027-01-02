@@ -2,8 +2,8 @@ import { shallowRef } from 'vue'
 
 export const popup = shallowRef(null)
 
-export function openPopup(project, kind) {
-  popup.value = { project, kind }
+export function openPopup(project, index = 0) {
+  popup.value = { project, index }
 }
 
 export function closePopup() {

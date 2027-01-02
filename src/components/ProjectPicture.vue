@@ -18,7 +18,7 @@ defineProps({
         <span class="quiet">{{ system.text }}</span>
       </li>
     </ul>
-    <button v-else class="open" type="button" aria-haspopup="dialog" :aria-label="`${screen.alt}. Open larger`" @click="openPopup(project, 'photo')">
+    <button v-else class="open" type="button" aria-haspopup="dialog" :aria-label="`${screen.alt}. ${project.clip ? 'Play the video' : 'Open larger'}`" @click="openPopup(project, project.clip ? 0 : project.screens.indexOf(screen))">
       <img
         :key="screen.image"
         :loading="lazy ? 'lazy' : undefined"
@@ -27,7 +27,7 @@ defineProps({
         :sizes="stageSizes"
         :alt="screen.alt"
       />
-      <span class="hint"><AppIcon name="expand" /></span>
+      <span class="hint"><AppIcon :name="project.clip ? 'play' : 'expand'" /></span>
     </button>
     <slot />
   </div>

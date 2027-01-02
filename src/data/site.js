@@ -99,6 +99,12 @@ export const projects = [
     download: 'https://github.com/fk-Prince/MazeRunner/releases/latest/download/MazeRunner.exe',
     clip: { image: 'maze-runner-play', size: [720, 407], alt: 'Maze Runner being played: the hero moves through a dark maze in a circle of light' },
     screens: [{ name: 'Boss', image: 'maze-runner', size: [1200, 678], alt: 'Maze Runner boss fight inside a circle of light in a stone maze', text: 'Enemies hunt the player with a breadth-first search. The maze line on the home page finds its way with the same method.' }],
+    more: [
+      { image: 'maze-runner-dialogue', size: [1200, 678], alt: 'Maze Runner hero talking to the old prisoner beside a campfire' },
+      { image: 'maze-runner-bag', size: [1200, 678], alt: 'Maze Runner bag with items, equipment slots and a map' },
+      { image: 'maze-runner-shop', size: [1200, 678], alt: 'Maze Runner merchant selling potions, keys and armor for coins' },
+      { image: 'maze-runner-banner', size: [1280, 420], alt: 'Maze Runner title banner with the hero, a sword and the other characters' },
+    ],
   },
   {
     id: 'blackjack',
@@ -119,7 +125,13 @@ export const projects = [
     note: 'For Windows 10 and 11. It may show a warning first, because the app is not signed.',
     repo: 'https://github.com/fk-Prince/KickChatBot',
     download: 'https://github.com/fk-Prince/KickChatBot/releases/latest/download/KickAutoChat.exe',
+    clip: { video: 'kick-chatbot', size: [1600, 800], alt: 'Kick Chatbot sending a list of messages on a timer while viewers reply in the live chat' },
     screens: [{ name: 'Window', image: 'kick-chatbot', size: [1600, 800], alt: 'Kick Chatbot window with a list of messages to repeat, the live chat, the channel and the waiting times', text: 'You write a list and it sends the messages in turn, filling in the game, viewer count and time live, while the live chat shows beside it. It slows down when Kick asks it to, and your login stays encrypted on your PC.' }],
+    more: [
+      { image: 'kick-chatbot-copy', size: [1600, 800], alt: 'Kick Chatbot set to repeat the latest message someone else types in chat' },
+      { image: 'kick-chatbot-compact', size: [1200, 900], alt: 'Kick Chatbot in a smaller window with the live chat below the messages' },
+      { image: 'kick-chatbot-setup', size: [1600, 800], alt: 'Kick Chatbot first-time setup with four steps and two boxes for the Kick app keys' },
+    ],
   },
   {
     id: 'desktop',
