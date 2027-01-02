@@ -210,6 +210,7 @@ button:hover {
   display: grid;
   place-items: center;
   background: rgb(0 0 0 / 0.45);
+  color: #f5f5f3;
   font-size: 1.1rem;
 }
 

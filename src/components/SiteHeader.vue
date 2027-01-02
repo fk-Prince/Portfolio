@@ -3,6 +3,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { person, cvUrl } from '../data/site'
 import { path } from '../lib/snake'
+import { switchTheme, theme } from '../lib/theme'
 import AppIcon from './AppIcon.vue'
 
 const items = [
@@ -74,6 +75,7 @@ onBeforeUnmount(() => {
         <a class="cv" :href="cvUrl" download aria-label="Download CV">CV<AppIcon name="download" /></a>
         <span class="mark" aria-hidden="true" :style="{ transform: `translateX(${mark.x}px) scaleX(${mark.width / 100})` }" />
       </nav>
+      <button class="theme" type="button" :aria-label="theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'" @click="switchTheme"><AppIcon :name="theme === 'dark' ? 'sun' : 'moon'" /></button>
     </div>
   </header>
 </template>
@@ -118,8 +120,26 @@ a {
 
 nav {
   position: relative;
+  margin-left: auto;
   display: flex;
   gap: clamp(14px, 2.6vw, 36px);
+}
+
+.theme {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -11px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1.15rem;
+}
+
+.theme:hover {
+  color: var(--accent);
 }
 
 .cv {
@@ -144,6 +164,26 @@ nav {
 
   nav {
     gap: 12px;
+  }
+}
+
+@media (max-width: 350px) {
+  .bar {
+    gap: 8px;
+    font-size: 0.85rem;
+  }
+
+  nav {
+    gap: 9px;
+  }
+
+  .cv .icon {
+    display: none;
+  }
+
+  .theme {
+    width: 36px;
+    margin-right: -8px;
   }
 }
 

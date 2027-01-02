@@ -1,5 +1,6 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { theme } from '../lib/theme'
 
 const canvas = ref(null)
 const life = 760
@@ -16,6 +17,11 @@ function size() {
   canvas.value.width = Math.round(canvas.value.clientWidth * scale)
   canvas.value.height = Math.round(canvas.value.clientHeight * scale)
   pen.setTransform(scale, 0, 0, scale, 0, 0)
+}
+
+function paint() {
+  const style = getComputedStyle(document.documentElement)
+  colours = { wall: style.getPropertyValue('--field').trim(), accent: style.getPropertyValue('--accent').trim() }
 }
 
 function grid() {
@@ -108,10 +114,11 @@ function draw(now) {
   frame = requestAnimationFrame(draw)
 }
 
+watch(theme, () => nextTick(paint))
+
 onMounted(() => {
   pen = canvas.value.getContext('2d')
-  const style = getComputedStyle(document.documentElement)
-  colours = { wall: style.getPropertyValue('--field').trim(), accent: style.getPropertyValue('--accent').trim() }
+  paint()
   size()
   window.addEventListener('resize', size)
   window.addEventListener('pointermove', follow, { passive: true })

@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0a0a0a" />
     <meta name="color-scheme" content="dark" />
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#f7f7f5'
+          document.querySelector('meta[name="color-scheme"]').content = 'light'
+        }
+      } catch {}
+    </script>
     <title>Prince S. | Full Stack Developer</title>
     <meta name="description" content="Prince Sestoso is a full stack developer who builds web systems and desktop applications: the screens, the code behind them and the database." />
     <meta property="og:title" content="Prince Sestoso | Full Stack Developer in Davao City" />

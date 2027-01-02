@@ -269,7 +269,7 @@ textarea[aria-invalid='true'] {
 
 .error {
   margin-bottom: 22px;
-  color: #ff9d7d;
+  color: var(--error);
 }
 
 .buttons {
