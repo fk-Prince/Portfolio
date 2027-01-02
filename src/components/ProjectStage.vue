@@ -4,6 +4,7 @@ import AppIcon from './AppIcon.vue'
 import FloodReveal from './FloodReveal.vue'
 import ProjectFacts from './ProjectFacts.vue'
 import ProjectPicture from './ProjectPicture.vue'
+import ScreenText from './ScreenText.vue'
 
 const props = defineProps({
   project: { type: Object, required: true },
@@ -49,7 +50,7 @@ watch(
         <div class="about" :class="{ roomy: project.download }">
           <div class="story">
             <h3>{{ project.text }}</h3>
-            <p v-if="screen" class="quiet">{{ screen.text }}</p>
+            <ScreenText v-if="screen" :key="screen.text" :screen="screen" />
           </div>
           <ProjectFacts :project="project" />
         </div>

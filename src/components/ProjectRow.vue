@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import FloodReveal from './FloodReveal.vue'
 import ProjectFacts from './ProjectFacts.vue'
 import ProjectPicture from './ProjectPicture.vue'
+import ScreenText from './ScreenText.vue'
 
 const props = defineProps({ project: { type: Object, required: true } })
 const screen = props.project.screens?.[0]
@@ -33,7 +34,7 @@ onBeforeUnmount(() => watcher?.disconnect())
     <div class="about">
       <h2 :id="`name-${project.id}`">{{ project.name }}</h2>
       <p class="lead">{{ project.text }}</p>
-      <p v-if="screen" class="quiet">{{ screen.text }}</p>
+      <ScreenText v-if="screen" :screen="screen" />
       <ProjectFacts class="facts" :project="project" />
     </div>
   </article>
